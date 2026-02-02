@@ -1,0 +1,171 @@
+Du skal ikke købe Mac mini nu. Det er en distraktion. Brug det mentale budget på systemer, ikke gear.
+
+At du allerede har Azure student er et kæmpe plus. Det betyder:
+
+gratis / stærkt subsidieret compute
+
+zero friktion ift. betaling
+
+enterprise-kontekst (det matcher Vestas-verdenen)
+
+direkte relevans for din arkitektur-profil
+
+Det her er faktisk bedre end AWS for dig lige nu.
+
+Klar anbefaling: Azure som agent-platform (fase 1)
+Overordnet arkitektur (simpel og voksen)
+
+Du bygger én lille platform, ikke et homelab.
+
+1 × Azure VM (Linux)
+
+Docker + Docker Compose
+
+2 containere:
+
+agent-runtime
+
+database (start med SQLite, evt. Postgres senere)
+
+Cron / scheduler
+
+Logning til fil + stdout (nok i starten)
+
+Ingen Kubernetes. Ingen fancy PaaS. Du vil forstå hvad der sker.
+
+Konkrete Azure-valg (så du ikke overforbruger)
+VM-type
+
+Start konservativt.
+
+B-serie (burstable)
+
+fx B2s eller B1ms
+
+Ubuntu LTS
+
+2 vCPU / 2–4 GB RAM er rigeligt
+
+Din agent:
+
+sover det meste af tiden
+
+arbejder i bursts
+Perfekt match til B-serien.
+
+Storage
+
+Standard managed disk
+
+30–64 GB
+
+Intet fancy
+
+Netværk (hold det simpelt)
+
+Public IP
+
+SSH adgang kun fra:
+
+din IP (eller hele DK i starten, hvis du vil hurtigt frem)
+
+Ingen åbne porte udover 22
+
+Agenten kører outbound only
+
+Security by default. Det her er vigtigt.
+
+Hvad du bygger først (dag 1–7)
+1. Basal VM + SSH
+
+opret VM
+
+log ind
+
+opdater system
+
+installer Docker
+
+Hvis du ikke kan det uden stress → stop dér.
+Det er fundamentet.
+
+2. Agent skeleton (meget vigtigt)
+
+Før du kobler AI på, skal agenten kunne:
+
+køre på cron
+
+hente data (fx RSS eller YouTube API)
+
+gemme resultater lokalt
+
+skrive log
+
+Ingen LLM endnu.
+
+Hvis du ikke kan:
+
+“fetch → process → store → repeat”
+
+…så er AI irrelevant.
+
+3. Første værdifulde output
+
+Målet indenfor 7 dage:
+
+én daglig tekstfil eller mail med:
+
+1 udvalgt artikel
+
+3 bullets om hvorfor den er relevant
+
+Det er nok til at validere hele platformen.
+
+Azure-specifik fordel (som du bør udnytte)
+
+Du kan senere:
+
+koble Azure OpenAI på (enterprise-vibe)
+
+bruge Key Vault til secrets
+
+vise forståelse for governance og sikkerhed
+
+Det her er direkte relevant for det miljø du gerne vil være beslutningstager i.
+
+Det er ikke bare “en bot”.
+Det er en mini-platform.
+
+Faldgruber du SKAL undgå
+
+Sig det, som det er:
+
+“Jeg tweaker lige VM-størrelsen”
+
+“Skal jeg ikke lige prøve Kubernetes”
+
+“Lad os lige sætte monitoring op”
+
+“Hvad med local LLM?”
+
+Alt det er udsættelse forklædt som ambition.
+
+Bottom line
+
+Azure student + VM + Docker = det rigtige træk.
+
+Du:
+
+lærer noget der kan bruges professionelt
+
+bygger noget der kan udvides
+
+undgår at binde penge i gear
+
+holder fokus på output og værdi
+
+Næste logiske skridt er:
+👉 en helt konkret step-for-step Azure VM setup
+👉 og derefter agent skeleton-koden (uden AI først)
+
+Det er der, forskellen mellem “idé” og “system” opstår.

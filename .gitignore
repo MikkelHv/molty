@@ -1,0 +1,68 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+*.tfvars
+.terraform/
+.terraform.lock.hcl
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Secrets and credentials
+*.env
+*.pem
+*.key
+config.json5
+discord-token.txt
+openai-key.txt
+secrets/
+.secrets
+
+# SSH keys
+id_rsa
+id_rsa.pub
+moltbot_rsa
+moltbot_rsa.pub
+
+# Azure
+.azure/
+
+# Docker
+docker-compose.override.yml
+
+# Node.js (if running locally)
+node_modules/
+npm-debug.log
+yarn-error.log
+.npm
+.yarn
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Outputs
+outputs.json
+terraform-plan.txt
+
+# OS
+Thumbs.db
+.DS_Store
